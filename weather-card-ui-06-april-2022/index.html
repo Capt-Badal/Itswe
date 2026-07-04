@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Forever & Always ❤️</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Elegant serif for headers, playful script for romance, and clean sans-serif for reading -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght=0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #fbcfe8 0%, #ffe4e6 40%, #fed7aa 70%, #fbcfe8 100%);
+            background-size: 400% 400%;
+            animation: flowingGradient 18s ease infinite;
+            overflow: hidden;
+            min-height: 100vh;
+        }
+
+        /* Ambient background movement */
+        @keyframes flowingGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .serif-font {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .script-font {
+            font-family: 'Dancing Script', cursive;
+        }
+
+        /* Glassmorphism panel styling */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.90);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 182, 193, 0.4);
+            box-shadow: 0 25px 50px -12px rgba(244, 63, 94, 0.15);
+            border-radius: 28px;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Global Slide Deck Container */
+        .slide-viewport {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .slide-track {
+            display: flex;
+            width: 300%; /* Three phases: Envelope -> Proposal -> Celebration */
+            height: 100%;
+            transition: transform 1.2s cubic-bezier(0.77, 0, 0.175, 1);
+        }
+
+        .slide-page {
+            width: 33.333%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            padding: 1rem;
+        }
+
+        /* 3D Envelope Styling */
+        .envelope-container {
+            perspective: 1000px;
+            width: 320px;
+            height: 220px;
+            position: relative;
+        }
+
+        .envelope {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #fca5a5 0%, #f43f5e 100%);
+            border-bottom-left-radius: 12px;
+            border-bottom-right-radius: 12px;
+            position: relative;
+            box-shadow: 0 15px 35px rgba(225, 29, 72, 0.2);
+            transform-style: preserve-3d;
+            transition: transform 0.6s ease;
+        }
+
+        /* Envelope Flap */
+        .envelope::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 160px solid transparent;
+            border-right: 160px solid transparent;
+            border-top: 120px solid #fda4af;
+            transform-origin: top;
+            transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            z-index: 5;
+        }
+
+        /* Open state for the 3D flap */
+        .envelope.open::before {
+            transform: rotateX(180deg);
+            z-index: 1;
+            border-top-color: #fecdd3;
+        }
+
+        /* Sliding inner letter sheet preview */
+        .letter-preview {
+            position: absolute;
+            bottom: 10px;
+            left: 15px;
+            right: 15px;
+            height: 160px;
+            background: white;
+            border-radius: 8px;
+            padding: 12px;
+            box-shadow: inset 0 0 15px rgba(0,0,0,0.05), 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.3s;
+            z-index: 2;
+            border: 1px solid #ffe4e6;
+            transform: translateY(0);
+        }
+
+        .envelope.open .letter-preview {
+            transform: translateY(-110px) scale(1.04);
+            z-index: 6;
+            box-shadow: 0 20px 30px rgba(0,0,0,0.12);
+        }
+
+        /* Polaroid Frame with Sliding Carousel */
+        .polaroid-frame {
+            background: white;
+            padding: 10px 10px 16px 10px;
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.06), 0 4px 8px rgba(244, 63, 94, 0.04);
+            border-radius: 4px;
+            transform: rotate(-1deg);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            position: relative;
+            width: 220px;
+            overflow: hidden;
+        }
+
+        .polaroid-frame:hover {
+            transform: rotate(1deg) scale(1.02);
+            box-shadow: 0 16px 32px rgba(0, 0, 0, 0.1), 0 6px 16px rgba(244, 63, 94, 0.06);
+        }
+
+        /* Polaroid Photo Slide Track */
+        .photo-slideshow {
+            position: relative;
+            width: 100%;
+            height: 220px;
+            overflow: hidden;
+            border-radius: 4px;
+        }
+
+        .photo-track {
+            display: flex;
+            width: 300%; /* 3 sweet slideshow images */
+            height: 100%;
+            transition: transform 0.6s cubic-bezier(0.76, 0, 0.24, 1);
+        }
+
+        .photo-slide {
+            width: 33.333%;
+            height: 100%;
+            flex-shrink: 0;
+            position: relative;
+        }
+
+        /* Particles Layer Setup */
+        #particle-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* Pulse and glow highlights */
+        .heart-glow {
+            text-shadow: 0 0 15px rgba(244, 63, 94, 0.6);
+            animation: pulse-slow 2s infinite ease-in-out;
+        }
+
+        @keyframes pulse-slow {
+            0%, 100% { transform: scale(1); opacity: 0.9; }
+            50% { transform: scale(1.08); opacity: 1; }
+        }
+
+        /* Custom scrollbar style for poetry */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: rgba(244, 63, 94, 0.05);
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: rgba(244, 63, 94, 0.2);
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: rgba(244, 63, 94, 0.4);
+        }
+    </style>
+</head>
+<body class="relative min-h-screen flex flex-col justify-between items-center select-none text-slate-800 px-4">
+
+    <!-- Interactive Falling Rose Petals, Hearts, and Sparkles Backdrop -->
+    <canvas id="particle-canvas"></canvas>
+
+    <!-- Floating Vertical Scroll Navigation Dots -->
+    <div class="fixed right-6 top-1/2 -translate-y-1/2 flex flex-col gap-4 z-40" id="side-scroll-container">
+        <button id="side-dot-0" onclick="handleSideDotClick(0)" aria-label="Slide 1" class="w-3 h-3 rounded-full bg-pink-500 ring-2 ring-white/50 cursor-pointer transition-all duration-300 scale-125"></button>
+        <button id="side-dot-1" onclick="handleSideDotClick(1)" aria-label="Slide 2" class="w-3 h-3 rounded-full bg-pink-200 cursor-pointer transition-all duration-300 hover:scale-125"></button>
+        <button id="side-dot-2" onclick="handleSideDotClick(2)" aria-label="Slide 3" class="w-3 h-3 rounded-full bg-pink-200 cursor-pointer transition-all duration-300 hover:scale-125 hidden"></button>
+    </div>
+
+    <!-- Header info banner -->
+    <header class="w-full text-center pt-4 z-10">
+        <div class="inline-flex items-center space-x-2 bg-white/50 backdrop-blur-md px-4 py-1.5 rounded-full border border-pink-200/50 shadow-sm">
+            <span id="header-tip" class="text-pink-600 text-xs font-semibold uppercase tracking-widest">A Secret Message Awaits...</span>
+            <span class="text-pink-500 animate-bounce">✨</span>
+        </div>
+    </header>
+
+    <!-- Main Content Slide Deck Area -->
+    <main class="w-full max-w-lg z-10 flex flex-col items-center justify-center my-auto py-2 overflow-hidden h-[660px]">
+        <div class="slide-viewport">
+            <div id="main-slide-track" class="slide-track">
+                
+                <!-- SLIDE 1: THE ANIMATED SEALED ENVELOPE -->
+                <div id="phase-envelope" class="slide-page">
+                    <div class="text-center space-y-3 px-4 mb-6">
+                        <h1 class="script-font text-5xl md:text-6xl text-pink-600 drop-shadow-sm font-semibold">To My Dearest...</h1>
+                        <p class="text-xs md:text-sm text-pink-700/80 font-medium tracking-wider uppercase">Tap the wax seal to slide open our letter</p>
+                    </div>
+
+                    <!-- 3D Interlock Envelope Box -->
+                    <div class="envelope-container flex items-center justify-center mt-2">
+                        <div id="envelope-element" class="envelope flex items-center justify-center cursor-pointer" onclick="triggerOpenLetter()">
+                            <!-- Wax Heart Seal Button -->
+                            <div class="absolute z-10 text-center transform transition duration-300 active:scale-90 hover:scale-110">
+                                <div class="w-14 h-14 bg-rose-600 rounded-full flex items-center justify-center shadow-lg border border-rose-500/50">
+                                    <span class="text-white text-2xl heart-glow">❤️</span>
+                                </div>
+                            </div>
+                            <!-- Sliding preview sheet featuring the gorgeous black saree image -->
+                            <div class="letter-preview flex flex-row items-center justify-between gap-4">
+                                <img src="Image S.png" alt="Our story preview" class="w-20 h-28 object-cover rounded-md border border-pink-100 shadow-sm" onerror="this.src='https://placehold.co/100x140/fecdd3/e11d48?text=💖'">
+                                <div class="flex-1 text-left flex flex-col justify-center">
+                                    <p class="serif-font font-bold text-sm text-pink-600 leading-tight">My absolute favorite</p>
+                                    <p class="text-[10px] text-pink-700 mt-1 font-semibold">The one who holds my heart forever...</p>
+                                    <div class="w-full h-[1px] bg-pink-100 my-2"></div>
+                                    <p class="text-[9px] text-gray-400 italic">Click once more to read...</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SLIDE 2: THE DETAILED PROPOSAL CARD & SLIDING PHOTO SHOWCASE -->
+                <div id="phase-proposal" class="slide-page">
+                    <div class="w-full glass-card p-5 md:p-6 relative flex flex-col items-center text-center space-y-4">
+                        
+                        <!-- Beautiful Polaroid Framing of image_842da0.png with SLIDING interface -->
+                        <div class="polaroid-frame">
+                            <div class="photo-slideshow">
+                                <div id="photo-track" class="photo-track">
+                                    <!-- Slide 1: Primary stunning black saree image -->
+                                    <div class="photo-slide">
+                                        <img src="image_842da0.png" alt="You look incredibly beautiful" class="w-full h-full object-cover shadow-inner" onerror="this.src='https://placehold.co/400x500/fecdd3/e11d48?text=💖+Always+Yours+💖'">
+                                    </div>
+                                    <!-- Slide 2: Romantic memory message placeholder -->
+                                    <div class="photo-slide flex items-center justify-center bg-gradient-to-tr from-pink-100 to-rose-200">
+                                        <div class="p-4 text-center">
+                                            <span class="text-3xl">✨</span>
+                                            <p class="script-font text-xl text-rose-600 mt-2 font-bold">Every single moment with you is magic...</p>
+                                        </div>
+                                    </div>
+                                    <!-- Slide 3: Heartfelt placeholder -->
+                                    <div class="photo-slide flex items-center justify-center bg-gradient-to-tr from-rose-100 to-amber-100">
+                                        <div class="p-4 text-center">
+                                            <span class="text-3xl">🗝️</span>
+                                            <p class="script-font text-xl text-pink-600 mt-2 font-bold">You hold the key to my future...</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Manual Slide Controls on Polaroid -->
+                                <button onclick="prevPhotoSlide()" class="absolute left-2 top-1/2 -translate-y-1/2 bg-white/80 hover:bg-white text-pink-600 w-5 h-5 rounded-full flex items-center justify-center shadow-md text-xs font-bold transition">&larr;</button>
+                                <button onclick="nextPhotoSlide()" class="absolute right-2 top-1/2 -translate-y-1/2 bg-white/80 hover:bg-white text-pink-600 w-5 h-5 rounded-full flex items-center justify-center shadow-md text-xs font-bold transition">&rarr;</button>
+                            </div>
+                            
+                            <!-- Sliding Indicator Dots -->
+                            <div class="flex justify-center space-x-1 mt-2" id="carousel-dots">
+                                <span class="w-1.5 h-1.5 rounded-full bg-pink-500 transition-all duration-300" id="dot-0"></span>
+                                <span class="w-1.5 h-1.5 rounded-full bg-pink-200 transition-all duration-300" id="dot-1"></span>
+                                <span class="w-1.5 h-1.5 rounded-full bg-pink-200 transition-all duration-300" id="dot-2"></span>
+                            </div>
+                            
+                            <div id="polaroid-caption" class="text-center text-[11px] script-font text-pink-600 font-bold mt-1 tracking-wide">My absolute dream girl... ✨</div>
+                        </div>
+
+                        <!-- Romantic scrollable poetry container (Bas Achhi Lagti Ho...) -->
+                        <div class="w-full max-h-48 overflow-y-auto px-2 custom-scrollbar space-y-3 text-center my-1 bg-gradient-to-b from-transparent via-rose-50/20 to-transparent py-1 rounded-lg">
+                            <h2 class="serif-font text-lg font-bold text-pink-600 italic">Bas Achhi Lagti Ho...</h2>
+                            
+                            <div class="text-slate-700 text-xs md:text-sm leading-relaxed italic font-medium space-y-2">
+                                <p>Kabhi tum nadaan lagti ho, Kabhi duniya se anjaan lagti ho.</p>
+                                <p>Kabhi bachchon si zid karti ho, Kabhi sabse zyada samajhdaar lagti ho.</p>
+                                <p>Kabhi tum baarish ki pehli boond lagti ho, Kabhi sardi ki dhoop lagti ho.</p>
+                                <p>Kabhi ek khoobsurat khwaab lagti ho, Kabhi meri har dua ka jawaab lagti ho.</p>
+                                <p>Kabhi tum chup rehkar bhi bahut kuch keh deti ho, Kabhi lafzon mein bhi samajh nahi aati ho.</p>
+                                <p>Kabhi meri muskurahat ki wajah lagti ho, Kabhi meri bechaini ka sabab ban jaati ho.</p>
+                                
+                                <div class="w-12 h-[1px] bg-pink-200 mx-auto my-1"></div>
+                                
+                                <p>Har cheez apne waqt par achhi lagti hai,</p>
+                                <p>Phool bahaar mein, Chaand raat mein, Aur baarish saawan mein achhi lagti hai.</p>
+                                
+                                <div class="w-12 h-[1px] bg-pink-200 mx-auto my-1"></div>
+                                
+                                <p class="font-bold text-pink-600">Magar ek tum ho...</p>
+                                <p class="font-bold text-rose-500">Jo mujhe har mausam mein, Har lamhe mein, Har haalat mein,</p>
+                                <p class="font-bold text-rose-600 text-base tracking-wide mt-1">Bas achhi lagti ho.</p>
+                            </div>
+                            <p class="text-[10px] text-pink-400 font-bold tracking-wider uppercase mt-2">— Badal Sisodiya</p>
+                        </div>
+
+                        <p class="serif-font italic text-base md:text-lg text-pink-700 font-bold mt-1 animate-pulse">
+                            Will you do me the absolute honor of marrying me?
+                        </p>
+
+                        <!-- Responsive Runaway Interaction Buttons -->
+                        <div class="relative w-full h-14 flex items-center justify-center gap-6 mt-1" id="button-container">
+                            <button id="yes-btn" onclick="handleYesSuccess()" class="px-8 py-2.5 bg-gradient-to-r from-pink-500 via-rose-500 to-amber-500 hover:from-pink-600 hover:to-amber-600 text-white font-extrabold text-base rounded-full shadow-lg hover:shadow-rose-300/50 transform transition active:scale-95 duration-200 z-20">
+                                YES! 💍
+                            </button>
+                            <button id="no-btn" class="px-5 py-2 bg-slate-300/90 hover:bg-slate-400/90 text-slate-700 font-bold text-sm rounded-full absolute shadow-md z-30 transition-all duration-100 ease-out">
+                                No
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SLIDE 3: THE CELEBRATION SCREEN -->
+                <div id="phase-celebration" class="slide-page">
+                    <div class="w-full glass-card p-8 md:p-10 text-center flex flex-col items-center space-y-6">
+                        <!-- Shimmering Golden Ring Showcase -->
+                        <div class="relative w-40 h-40 flex items-center justify-center">
+                            <div class="absolute inset-0 bg-pink-300/40 rounded-full blur-3xl opacity-60 animate-pulse"></div>
+                            <svg class="w-32 h-32 drop-shadow-2xl animate-bounce" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="50" cy="58" r="24" stroke="gold" stroke-width="6" filter="url(#goldGlow)" />
+                                <!-- Faceted glowing diamond shape -->
+                                <polygon points="50,14 62,30 50,42 38,30" fill="#c084fc" stroke="#ffffff" stroke-width="2" />
+                                <polygon points="50,14 56,30 50,42 44,30" fill="#e0f2fe" opacity="0.8" />
+                                <circle cx="50" cy="14" r="2" fill="#fff" class="animate-ping" />
+                                
+                                <defs>
+                                    <filter id="goldGlow" x="-20%" y="-20%" width="140%" height="140%">
+                                        <feGaussianBlur stdDeviation="3" result="blur" />
+                                        <feComposite in="SourceGraphic" in2="blur" operator="over" />
+                                    </filter>
+                                </defs>
+                            </svg>
+                        </div>
+
+                        <!-- Triumphant text and declaration -->
+                        <div class="space-y-4 px-2">
+                            <span class="script-font text-5xl md:text-6xl text-pink-600 block animate-pulse font-semibold">Happiest Day Ever!</span>
+                            <h1 class="serif-font text-2xl md:text-3xl text-slate-800 font-black tracking-tight">She said YES! 💍✨</h1>
+                            <div class="w-24 h-1 bg-gradient-to-r from-pink-400 to-rose-400 mx-auto rounded-full"></div>
+                            <p class="text-slate-600 text-sm md:text-base leading-relaxed font-medium">
+                                This is the beautiful beginning of our forever chapter. I promise to cherish, protect, and love you infinitely, through every beautiful season of our lives.
+                            </p>
+                        </div>
+
+                        <!-- Love stamp confirmation seal -->
+                        <div class="bg-rose-50 px-4 py-2 rounded-xl border border-rose-100 text-rose-600 font-extrabold text-xs tracking-widest uppercase shadow-inner">
+                            Forever Locked in My Heart 🔒💖
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="w-full text-center py-4 text-[10px] md:text-xs text-pink-700/70 font-semibold z-10 tracking-wider">
+        Made with deep love for my beautiful future wife &copy; 2026
+    </footer>
+
+    <script>
+        // Set up particle background elements
+        const canvas = document.getElementById('particle-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        let particleCount = 45;
+
+        // Synchronize drawing coordinates with frame layout
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        // Single object design handling both falling cherry-blossom petals & sparkling hearts
+        class Particle {
+            constructor() {
+                this.reset();
+            }
+
+            reset() {
+                this.x = Math.random() * canvas.width;
+                this.y = -20 - Math.random() * 50;
+                this.size = Math.random() * 8 + 6;
+                this.speedY = Math.random() * 1.0 + 0.5;
+                this.speedX = Math.random() * 0.8 - 0.4;
+                this.angle = Math.random() * Math.PI * 2;
+                this.spin = Math.random() * 0.015 - 0.0075;
+                this.type = Math.random() > 0.45 ? 'petal' : 'heart';
+                
+                // Dreamy romantic pastel colors
+                if (this.type === 'petal') {
+                    this.color = `rgba(255, ${Math.floor(Math.random() * 30 + 170)}, ${Math.floor(Math.random() * 40 + 190)}, ${Math.random() * 0.35 + 0.45})`;
+                } else {
+                    this.color = `rgba(244, 63, 94, ${Math.random() * 0.3 + 0.45})`; // Rose pink hearts
+                }
+            }
+
+            update() {
+                this.y += this.speedY;
+                this.x += this.speedX + Math.sin(this.y / 30) * 0.25;
+                this.angle += this.spin;
+
+                if (this.y > canvas.height + 25) {
+                    this.reset();
+                }
+            }
+
+            draw() {
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.rotate(this.angle);
+
+                if (this.type === 'petal') {
+                    ctx.beginPath();
+                    ctx.fillStyle = this.color;
+                    ctx.moveTo(0, 0);
+                    ctx.quadraticCurveTo(-this.size, -this.size / 2, -this.size / 2, this.size);
+                    ctx.quadraticCurveTo(this.size / 2, this.size * 1.2, 0, 0);
+                    ctx.fill();
+                } else {
+                    ctx.beginPath();
+                    ctx.fillStyle = this.color;
+                    let d = this.size * 0.9;
+                    ctx.moveTo(0, -d / 4);
+                    ctx.bezierCurveTo(-d / 2, -d, -d, -d / 3, 0, d * 0.8);
+                    ctx.bezierCurveTo(d, -d / 3, d / 2, -d, 0, -d / 4);
+                    ctx.fill();
+                }
+                ctx.restore();
+            }
+        }
+
+        // Initialize background particles
+        for (let i = 0; i < particleCount; i++) {
+            particles.push(new Particle());
+            // Seed spacing across the entire viewport initially
+            particles[i].y = Math.random() * canvas.height;
+        }
+
+        // Continuous drawing loop
+        function drawCanvasLoop() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let i = 0; i < particles.length; i++) {
+                particles[i].update();
+                particles[i].draw();
+            }
+            requestAnimationFrame(drawCanvasLoop);
+        }
+        drawCanvasLoop();
+
+        // Slide Deck Track Control
+        const slideTrack = document.getElementById('main-slide-track');
+        const headerTip = document.getElementById('header-tip');
+        let currentPhase = 0;
+
+        function slideToPhase(index) {
+            currentPhase = index;
+            // Slide transition: shift the track horizontally
+            slideTrack.style.transform = `translateX(-${index * 33.333}%)`;
+            
+            // Dynamically update the header tip
+            if (index === 1) {
+                headerTip.innerText = "Read my letter from the heart... 💖";
+            } else if (index === 2) {
+                headerTip.innerText = "Locked forever in love! 🎉";
+            }
+
+            // Sync visual scroll dots
+            updateSideDots(index);
+        }
+
+        function updateSideDots(activeIndex) {
+            for (let i = 0; i < 3; i++) {
+                const dot = document.getElementById(`side-dot-${i}`);
+                if (!dot) continue;
+                if (i === activeIndex) {
+                    dot.classList.remove('bg-pink-200');
+                    dot.classList.add('bg-pink-500', 'scale-125');
+                } else {
+                    dot.classList.remove('bg-pink-500', 'scale-125');
+                    dot.classList.add('bg-pink-200');
+                }
+            }
+        }
+
+        function handleSideDotClick(index) {
+            if (index === 1 && !letterOpened) {
+                // Playful envelope shake reminder if they try to skip opening
+                const env = document.getElementById('envelope-element');
+                env.classList.add('animate-bounce');
+                setTimeout(() => env.classList.remove('animate-bounce'), 800);
+                headerTip.innerText = "Please tap the wax seal to open our letter first! 💌";
+                return;
+            }
+            if (index === 2 && currentPhase !== 2) {
+                // Block manual sliding to victory page before answering Yes
+                return;
+            }
+            slideToPhase(index);
+        }
+
+        let scrollCooldown = false;
+        window.addEventListener('wheel', (event) => {
+            if (scrollCooldown) return;
+
+            if (event.deltaY > 30) {
+                // Scroll down: Go Forward
+                if (currentPhase === 0 && letterOpened) {
+                    triggerScrollThrottling();
+                    slideToPhase(1);
+                    initRunawayNoBtn();
+                }
+            } else if (event.deltaY < -30) {
+                // Scroll up: Go Backward
+                if (currentPhase === 1) {
+                    triggerScrollThrottling();
+                    slideToPhase(0);
+                }
+            }
+        }, { passive: true });
+
+        let touchStartVertical = 0;
+        let touchStartHorizontal = 0;
+
+        window.addEventListener('touchstart', (e) => {
+            touchStartVertical = e.touches[0].clientY;
+            touchStartHorizontal = e.touches[0].clientX;
+        }, { passive: true });
+
+        window.addEventListener('touchend', (e) => {
+            if (scrollCooldown) return;
+
+            const touchEndVertical = e.changedTouches[0].clientY;
+            const touchEndHorizontal = e.changedTouches[0].clientX;
+
+            const diffY = touchStartVertical - touchEndVertical;
+            const diffX = touchStartHorizontal - touchEndHorizontal;
+
+            // Trigger slide on swipe (up/down or left/right)
+            if (Math.abs(diffY) > 55 || Math.abs(diffX) > 55) {
+                if (diffY > 55 || diffX > 55) {
+                    // Swipe Next
+                    if (currentPhase === 0 && letterOpened) {
+                        triggerScrollThrottling();
+                        slideToPhase(1);
+                        initRunawayNoBtn();
+                    }
+                } else {
+                    // Swipe Previous
+                    if (currentPhase === 1) {
+                        triggerScrollThrottling();
+                        slideToPhase(0);
+                    }
+                }
+            }
+        }, { passive: true });
+
+        function triggerScrollThrottling() {
+            scrollCooldown = true;
+            setTimeout(() => {
+                scrollCooldown = false;
+            }, 1000); // 1s visual transition lock
+        }
+
+        // Envelope Action
+        let letterOpened = false;
+        function triggerOpenLetter() {
+            const env = document.getElementById('envelope-element');
+            if (!letterOpened) {
+                env.classList.add('open');
+                letterOpened = true;
+            } else {
+                // Instantly trigger slide transition to Phase 2 (Proposal slide)
+                slideToPhase(1);
+                initRunawayNoBtn();
+            }
+        }
+
+        // Interactive Photo Slide Carousel Inside the Polaroid Frame
+        let currentPhotoIndex = 0;
+        const totalPhotos = 3;
+        const photoTrack = document.getElementById('photo-track');
+        const captions = [
+            "My absolute dream girl... ✨",
+            "Swaying to the melody of you... 💫",
+            "Unlocking our tomorrow... 🗝️"
+        ];
+        const polaroidCaption = document.getElementById('polaroid-caption');
+
+        function updatePhotoSlide() {
+            photoTrack.style.transform = `translateX(-${currentPhotoIndex * 33.333}%)`;
+            polaroidCaption.innerText = captions[currentPhotoIndex];
+            
+            // Update dot indicators
+            for (let i = 0; i < totalPhotos; i++) {
+                const dot = document.getElementById(`dot-${i}`);
+                if (i === currentPhotoIndex) {
+                    dot.classList.remove('bg-pink-200');
+                    dot.classList.add('bg-pink-500', 'w-4');
+                } else {
+                    dot.classList.remove('bg-pink-500', 'w-4');
+                    dot.classList.add('bg-pink-200');
+                }
+            }
+        }
+
+        function nextPhotoSlide() {
+            currentPhotoIndex = (currentPhotoIndex + 1) % totalPhotos;
+            updatePhotoSlide();
+        }
+
+        function prevPhotoSlide() {
+            currentPhotoIndex = (currentPhotoIndex - 1 + totalPhotos) % totalPhotos;
+            updatePhotoSlide();
+        }
+
+        // Auto slide photos every 3.5 seconds
+        let autoSlideInterval = setInterval(nextPhotoSlide, 3500);
+
+        // Pause auto slide if she manually interacts
+        function resetAutoSlide() {
+            clearInterval(autoSlideInterval);
+            autoSlideInterval = setInterval(nextPhotoSlide, 4500);
+        }
+
+        // Bind reset triggers on button taps
+        document.querySelectorAll('.photo-slideshow button').forEach(btn => {
+            btn.addEventListener('click', resetAutoSlide);
+        });
+
+        // Initialize starting dot layout
+        updatePhotoSlide();
+
+        // Smart Escape "No" Button Mechanics (Runaway)
+        const noBtn = document.getElementById('no-btn');
+        // Place initial alignment within the container nicely
+        noBtn.style.left = '60%';
+        noBtn.style.top = '10px';
+
+        function initRunawayNoBtn() {
+            const avoidCursor = (e) => {
+                // Only escape when in Phase 2
+                if (currentPhase !== 1) return;
+
+                let clientX, clientY;
+                if (e.touches && e.touches.length > 0) {
+                    clientX = e.touches[0].clientX;
+                    clientY = e.touches[0].clientY;
+                } else {
+                    clientX = e.clientX;
+                    clientY = e.clientY;
+                }
+
+                const rect = noBtn.getBoundingClientRect();
+                const btnCenterX = rect.left + rect.width / 2;
+                const btnCenterY = rect.top + rect.height / 2;
+
+                const distance = Math.hypot(clientX - btnCenterX, clientY - btnCenterY);
+
+                // Run away if cursor/finger comes closer than 85px
+                if (distance < 85) {
+                    const angle = Math.atan2(btnCenterY - clientY, btnCenterX - clientX);
+                    const runDistance = 110;
+
+                    let newX = rect.left + Math.cos(angle) * runDistance;
+                    let newY = rect.top + Math.sin(angle) * runDistance;
+
+                    // Set viewport boundaries with a safe margin
+                    const margin = 50;
+                    if (newX < margin) newX = window.innerWidth - rect.width - margin;
+                    if (newX > window.innerWidth - rect.width - margin) newX = margin;
+                    if (newY < margin) newY = window.innerHeight - rect.height - margin;
+                    if (newY > window.innerHeight - rect.height - margin) newY = margin;
+
+                    noBtn.style.position = 'fixed';
+                    noBtn.style.left = `${newX}px`;
+                    noBtn.style.top = `${newY}px`;
+                }
+            };
+
+            // Register proximity-evasion hooks
+            window.addEventListener('mousemove', avoidCursor);
+            window.addEventListener('touchmove', avoidCursor, { passive: false });
+        }
+
+        // Action when She Clicks "YES"
+        function handleYesSuccess() {
+            noBtn.classList.add('hidden');
+            
+            // Reveal celebration navigation dot
+            const victoryDot = document.getElementById('side-dot-2');
+            if (victoryDot) victoryDot.classList.remove('hidden');
+
+            // Slide transition to Phase 3 (Celebration)
+            slideToPhase(2);
+
+            // Set background to a deeper rose pink hue
+            document.body.style.background = "linear-gradient(135deg, #f472b6 0%, #fda4af 50%, #f43f5e 100%)";
+
+            // Trigger a massive confetti/heart explosion burst
+            for (let i = 0; i < 60; i++) {
+                const burstParticle = new Particle();
+                burstParticle.y = Math.random() * (canvas.height * 0.8);
+                burstParticle.speedY = Math.random() * 2.5 + 1.5;
+                burstParticle.speedX = Math.random() * 6.0 - 3.0;
+                particles.push(burstParticle);
+            }
+        }
+    </script>
+</body>
+</html>
